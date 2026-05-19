@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MyMusic</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+</head>
+<body>
+
+<div class="app">
+  <aside class="sidebar">
+    <div class="logo">
+      <div class="logo-icon"><i class="fa-solid fa-compact-disc fa-spin" style="--fa-animation-duration: 4s; color: var(--accent)"></i></div>
+      <div class="logo-text">MyMusic</div>
+    </div>
+
+    <nav class="nav">
+      <div class="nav-section">
+        <div class="nav-label">Menu</div>
+        <div class="nav-item active" id="menu-home" onclick="showHome()">
+          <span class="nav-icon"><i class="fa-solid fa-house"></i></span> Trang chủ
+        </div>
+        <div class="nav-item" id="menu-search" onclick="focusSearch()">
+          <span class="nav-icon"><i class="fa-solid fa-magnifying-glass"></i></span> Tìm kiếm
+        </div>
+        <div class="nav-item" id="menu-liked" onclick="showLiked()">
+          <span class="nav-icon"><i class="fa-solid fa-heart"></i></span> Yêu thích
+        </div>
+      </div>
+
+      <div class="nav-section">
+        <div class="nav-label">Thể loại Việt Nam</div>
+        <div class="nav-item" onclick="searchGenre('Nhạc Trẻ Việt Nam')">
+          <span class="nav-icon"><i class="fa-solid fa-microphone-lines"></i></span> Nhạc Trẻ Hot
+        </div>
+        <div class="nav-item" onclick="searchGenre('Rap Việt')">
+          <span class="nav-icon"><i class="fa-solid fa-headphones"></i></span> Rap Việt
+        </div>
+        <div class="nav-item" onclick="searchGenre('Bolero Việt Nam')">
+          <span class="nav-icon"><i class="fa-solid fa-guitar"></i></span> Trữ Tình / Bolero
+        </div>
+        <div class="nav-item" onclick="searchGenre('Vinahouse Remix')">
+          <span class="nav-icon"><i class="fa-solid fa-bolt"></i></span> Vinahouse / Remix
+        </div>
+      </div>
+
+      <div class="nav-section">
+        <div class="nav-label">Playlist cá nhân</div>
+        <div class="playlist-item" onclick="searchGenre('Lofi Việt Nam')">
+          <div class="playlist-dot"></div> Chill Vibes Việt
+        </div>
+        <div class="playlist-item" onclick="searchGenre('Nonstop Vinahouse')">
+          <div class="playlist-dot" style="background:var(--accent2)"></div> Workout Mix
+        </div>
+        <div class="playlist-item" onclick="searchGenre('Nhạc buồn tâm trạng')">
+          <div class="playlist-dot" style="background:var(--green)"></div> Tâm trạng đêm khuya
+        </div>
+      </div>
+    </nav>
+  </aside>
+
+  <div class="main">
+    <div class="topbar">
+      <div class="search-box">
+        <span class="search-icon"><i class="fa-solid fa-magnifying-glass"></i></span>
+        <input type="text" id="searchInput" placeholder="Tìm kiếm bài hát, nghệ sĩ Việt Nam..." onkeydown="if(event.key==='Enter') doSearch()">
+      </div>
+      <button class="search-btn" onclick="doSearch()">Tìm kiếm</button>
+      <div class="topbar-right">
+        <div class="avatar">M</div>
+      </div>
+    </div>
+
+    <div class="content" id="content"></div>
+  </div>
+</div>
+
+<div class="player" id="player">
+  <div class="player-track">
+    <div class="player-thumb" id="playerThumb"><i class="fa-solid fa-music"></i></div>
+    <div class="player-info">
+      <div class="player-name" id="playerName">Chưa có bài hát</div>
+      <div class="player-artist" id="playerArtist">—</div>
+    </div>
+    <span class="player-like" id="playerLike" onclick="toggleLikeCurrent()"><i class="fa-regular fa-heart"></i></span>
+  </div>
+
+  <div class="controls">
+    <div class="ctrl-btns">
+      <button class="ctrl-btn" id="shuffleBtn" onclick="toggleShuffle()" title="Shuffle"><i class="fa-solid fa-shuffle"></i></button>
+      <button class="ctrl-btn" onclick="prevTrack()" title="Trước"><i class="fa-solid fa-backward-step"></i></button>
+      <button class="play-btn" id="playBtn" onclick="togglePlay()"><i class="fa-solid fa-play"></i></button>
+      <button class="ctrl-btn" onclick="nextTrack()" title="Tiếp"><i class="fa-solid fa-forward-step"></i></button>
+      <button class="ctrl-btn" id="repeatBtn" onclick="toggleRepeat()" title="Lặp lại"><i class="fa-solid fa-repeat"></i></button>
+    </div>
+    <div class="progress-row">
+      <span class="time" id="currentTime">0:00</span>
+      <div class="progress-bar" id="progressBar" onclick="seekTo(event)">
+        <div class="progress-fill" id="progressFill" style="width:0%"></div>
+        <div class="progress-handle" id="progressHandle" style="left:0%"></div>
+      </div>
+      <span class="time right" id="totalTime">0:00</span>
+    </div>
+  </div>
+
+  <div class="volume-ctrl">
+    <span class="vol-icon" onclick="toggleMute()" id="volIcon"><i class="fa-solid fa-volume-high"></i></span>
+    <div class="vol-bar" onclick="setVolume(event)" id="volBar">
+      <div class="vol-fill" id="volFill" style="width:80%"></div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<audio id="audio"></audio>
+
+<script src="script.js"></script>
+</body>
+</html>
